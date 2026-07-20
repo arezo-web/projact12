@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Detail — Aram Car Rental | Herat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff7a30'/%3E%3Ctext x='50' y='70' font-size='70' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <section class="container detail-grid" id="detailContent">
+    <div class="detail-img">
+      <img id="carImg" src="" alt="" />
+    </div>
+    <div class="detail-info">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <a href="listing.html" data-i18n="nav.listing">Listing</a> / <span id="carNameCrumb"></span></div>
+      <h1 id="carName"></h1>
+      <p class="sub" id="carType"></p>
+      <div class="rating" style="margin-bottom:14px;color:#ffb000;font-weight:600;font-size:14px;" id="carRating"></div>
+      <div class="price-tag" id="carPrice">$45.00 <small>/ day</small></div>
+      <p id="carDesc" style="color:var(--text-muted);margin-bottom:24px;line-height:1.7;"></p>
+
+      <div class="specs" id="carSpecs"></div>
+
+      <div class="booking-widget">
+        <h3 data-i18n="detail.bookTitle">Booking Summary</h3>
+        <div class="field">
+          <label data-i18n="detail.pickLoc">Pick-up location</label>
+          <input type="text" value="Herat International Airport" />
+        </div>
+        <div class="field">
+          <label data-i18n="detail.dropLoc">Drop-off location</label>
+          <input type="text" value="Jada-e-Now, Herat" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label data-i18n="detail.pickDate">Pick-up date</label>
+            <input type="date" id="pickDate" />
+          </div>
+          <div class="field">
+            <label data-i18n="detail.dropDate">Drop-off date</label>
+            <input type="date" id="dropDate" />
+          </div>
+        </div>
+        <hr />
+        <div style="display:flex;justify-content:space-between;margin-bottom:8px;font-size:14px;">
+          <span data-i18n="detail.bookTitle">Booking Summary</span>
+          <span id="daysCount" style="color:var(--text-muted)">3 days</span>
+        </div>
+        <div class="total">
+          <span data-i18n="detail.total">Total</span>
+          <span class="amt" id="totalAmt">$135.00</span>
+        </div>
+        <button class="btn-search" onclick="alert(currentLang==='en'?'Booking confirmed! Our agent will contact you shortly.':'رزرو شد! نماینده ما به زودی با شما تماس می‌گیرد.')" data-i18n="detail.reserve">Reserve now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container" style="padding-bottom:80px;">
+    <h2 class="section-title" style="font-size:24px;margin-bottom:24px;text-align:left;" data-i18n="all.title">Others Available Cars</h2>
+    <div class="cars-grid" id="relatedGrid"></div>
+  </section>
+
+  <div id="footer-slot"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    renderLayout("listing");
+
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id") || "corolla";
+    const car = CARS.find((c) => c.id === id) || CARS[0];
+    const lang = currentLang;
+
+    function render() {
+      const l = currentLang;
+      document.getElementById("carImg").src = car.img;
+      document.getElementById("carImg").alt = car.name;
+      document.getElementById("carName").textContent = l === "fa" ? car.nameFa : car.name;
+      document.getElementById("carNameCrumb").textContent = l === "fa" ? car.nameFa : car.name;
+      document.getElementById("carType").textContent = `${car.type} · ${car.year} · ${car.trans}`;
+      document.getElementById("carRating").textContent = "★".repeat(Math.floor(car.rating)) + " " + car.rating + " (" + car.seats + " seats)";
+      document.getElementById("carPrice").innerHTML = `$${car.price}.00 <small>/ ${l==="fa"?"روز":"day"}</small>`;
+      document.getElementById("carDesc").textContent = l === "fa" ? car.descFa : car.desc;
+
+      const specLabels = l === "fa"
+        ? [car.seats, car.trans==="Automatic"?"اتوماتیک":"دستی", car.fuel==="Petrol"?"بنزین":car.fuel==="Diesel"?"دیزل":"هیبرید", car.year, l==="fa"?"دارد":"Yes", car.drive]
+        : [car.seats + " seats", car.trans, car.fuel, car.year, car.ac?"Yes":"No", car.drive];
+      const titles = l === "fa" ? ["صندلی","گیربکس","سوخت","سال","کولر","دیفرانسیل"] : ["Seats","Transmission","Fuel","Year","AC","Drive"];
+      document.getElementById("carSpecs").innerHTML = specLabels.map((v,i)=>`
+        <div class="spec"><div class="label">${titles[i]}</div><div class="value">${v}</div></div>
+      `).join("");
+
+      // Related
+      document.getElementById("relatedGrid").innerHTML = CARS.filter((c)=>c.id!==car.id).slice(0,3).map((c)=>`
+        <a href="detail.html?id=${c.id}" class="car-card">
+          <div class="img-box"><img src="${c.img}" alt="${c.name}" /></div>
+          <div class="body">
+            <h3>${l==="fa"?c.nameFa:c.name}</h3>
+            <div class="sub">${c.type} · ${c.seats} seats · ${c.trans}</div>
+            <div class="row">
+              <div class="price">$${c.price}.00 <small>/ ${l==="fa"?"روز":"day"}</small></div>
+              <div class="rating">${"★".repeat(Math.floor(c.rating))} ${c.rating}</div>
+            </div>
+          </div>
+        </a>
+      `).join("");
+
+      // Date defaults
+      const today = new Date();
+      const later = new Date(today.getTime() + 3*24*60*60*1000);
+      const fmt = (d) => d.toISOString().split("T")[0];
+      const pd = document.getElementById("pickDate");
+      const dd = document.getElementById("dropDate");
+      if (!pd.value) pd.value = fmt(today);
+      if (!dd.value) dd.value = fmt(later);
+      recalc();
+    }
+
+    function recalc() {
+      const pd = new Date(document.getElementById("pickDate").value);
+      const dd = new Date(document.getElementById("dropDate").value);
+      const days = Math.max(1, Math.ceil((dd-pd)/(1000*60*60*24)));
+      const total = days * car.price;
+      document.getElementById("daysCount").textContent = `${days} ${currentLang==="fa"?"روز":"days"}`;
+      document.getElementById("totalAmt").textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.getElementById("pickDate").addEventListener("change", recalc);
+    document.getElementById("dropDate").addEventListener("change", recalc);
+
+    render();
+    const origApply = applyI18n;
+    window.applyI18n = function () { origApply(); render(); };
+  </script>
+</body>
+</html>

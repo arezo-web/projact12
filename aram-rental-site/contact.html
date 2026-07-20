@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — Aram Car Rental | Herat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff7a30'/%3E%3Ctext x='50' y='70' font-size='70' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <header class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="index.html" data-i18n="nav.home">Home</a> / <span data-i18n="nav.contact">Contact</span></div>
+      <h1 data-i18n="contact.hero">Contact Us</h1>
+      <p data-i18n="contact.heroSub">Got a question? Need a custom rental plan?</p>
+    </div>
+  </header>
+
+  <section class="container contact-grid">
+    <div class="contact-info">
+      <h2 data-i18n="contact.info">Get in touch</h2>
+      <p data-i18n="contact.infoSub">Visit our office in central Herat, call us, or send a message.</p>
+
+      <div class="contact-item">
+        <div class="ic">📞</div>
+        <div>
+          <h4 data-i18n="contact.phone">Phone</h4>
+          <p data-i18n="contact.phoneV">+93 (0) 40 123 4567</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ic">✉️</div>
+        <div>
+          <h4 data-i18n="contact.email">Email</h4>
+          <p data-i18n="contact.emailV">hello@aram-rentals.com</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ic">📍</div>
+        <div>
+          <h4 data-i18n="contact.address">Address</h4>
+          <p data-i18n="contact.addressV">Jada-e-Now, Herat 3001, Afghanistan</p>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="ic">🕐</div>
+        <div>
+          <h4 data-i18n="contact.hours">Working hours</h4>
+          <p data-i18n="contact.hoursV">Sat - Thu: 8:00 - 20:00</p>
+        </div>
+      </div>
+    </div>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); alert(currentLang==='en'?'Thanks! We received your message and will reply within an hour.':'ممنون! پیام شما دریافت شد، ظرف یک ساعت جواب می‌دهیم.'); this.reset();">
+      <h3 data-i18n="contact.info">Get in touch</h3>
+      <div class="field">
+        <label data-i18n="contact.form.name">Your name</label>
+        <input type="text" required />
+      </div>
+      <div class="field">
+        <label data-i18n="contact.form.email">Email address</label>
+        <input type="email" required />
+      </div>
+      <div class="field">
+        <label data-i18n="contact.form.phone">Phone (optional)</label>
+        <input type="tel" />
+      </div>
+      <div class="field">
+        <label data-i18n="contact.form.msg">Your message</label>
+        <textarea required></textarea>
+      </div>
+      <button class="btn-primary" type="submit" data-i18n="contact.form.send">Send message</button>
+    </form>
+  </section>
+
+  <div id="footer-slot"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script>renderLayout("contact");</script>
+</body>
+</html>

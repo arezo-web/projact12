@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aram Car Rental — Herat, Afghanistan</title>
+  <meta name="description" content="Reliable car rental in Herat, Afghanistan. Book sedans, SUVs, pickups and 4x4s in USD. Local agents, airport pickup, transparent pricing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23ff7a30'/%3E%3Ctext x='50' y='70' font-size='70' font-weight='900' text-anchor='middle' fill='white' font-family='Arial'%3EA%3C/text%3E%3C/svg%3E" />
+</head>
+<body>
+  <div id="navbar-slot"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="booking-card">
+        <h2 class="booking-title" data-i18n="book.title">Make your Trip</h2>
+        <p class="booking-sub" data-i18n="book.sub">Book a car to move from local hosts in Herat.</p>
+        <form onsubmit="event.preventDefault(); window.location.href='listing.html';">
+          <div class="field">
+            <label data-i18n="book.from">Where you from</label>
+            <input type="text" data-i18n-ph="book.fromPh" placeholder="Your pickup address" value="Herat International Airport" />
+          </div>
+          <div class="field">
+            <label data-i18n="book.where">Where you go</label>
+            <input type="text" data-i18n-ph="book.wherePh" placeholder="Destination" value="Malikha Hotel, Jada-e-Now" />
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label data-i18n="book.journey">Journey date</label>
+              <input type="date" />
+            </div>
+            <div class="field">
+              <label data-i18n="book.return">Return date</label>
+              <input type="date" />
+            </div>
+          </div>
+          <button class="btn-search" type="submit">🔍 <span data-i18n="book.search">Search vehicle</span></button>
+        </form>
+      </div>
+
+      <div class="hero-image">
+        <div class="blob"></div>
+        <img class="car" src="assets/cars/hilux.png" alt="Toyota Hilux" />
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title" data-i18n="works.title">How Aram works</h2>
+      <p class="section-sub" data-i18n="works.sub">Three simple steps to get you on the road.</p>
+      <div class="steps">
+        <div class="step">
+          <div class="step-icon">📍</div>
+          <h3 data-i18n="works.s1">Search Location</h3>
+          <p data-i18n="works.s1d">Tell us where and when.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">💳</div>
+          <h3 data-i18n="works.s2">Easy Payment</h3>
+          <p data-i18n="works.s2d">Pay in USD. No hidden fees.</p>
+        </div>
+        <div class="step">
+          <div class="step-icon">🚗</div>
+          <h3 data-i18n="works.s3">Make Trip</h3>
+          <p data-i18n="works.s3d">Get the keys and go.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="container featured">
+    <div class="featured-image">
+      <img src="assets/cars/mustang.png" alt="Featured car" />
+    </div>
+    <div class="featured-list">
+      <h2 data-i18n="featured.title">Choose Your Car</h2>
+      <p data-i18n="featured.sub">From economical sedans to rugged 4x4s.</p>
+      <div class="tabs">
+        <div class="tab active" data-tab="popular" data-i18n="featured.tabs.0">Top Popular</div>
+        <div class="tab" data-tab="new" data-i18n="featured.tabs.1">New Cars</div>
+        <div class="tab" data-tab="sale" data-i18n="featured.tabs.2">Sale Off</div>
+      </div>
+      <div id="featured-list"></div>
+    </div>
+  </section>
+
+  <!-- ALL CARS -->
+  <section class="container cars-section">
+    <h2 class="section-title" data-i18n="all.title">Others Available Cars</h2>
+    <p class="section-sub" data-i18n="all.sub">Browse our full fleet.</p>
+    <div class="cars-toolbar">
+      <div class="search-box">
+        <input type="text" data-i18n-ph="all.searchPh" placeholder="Search anything" id="searchInput" />
+      </div>
+      <button class="filter-pill" data-i18n="all.filters.car">Car model ▾</button>
+      <button class="filter-pill" data-i18n="all.filters.rating">Rating ▾</button>
+      <button class="filter-pill" data-i18n="all.filters.pricing">Pricing ▾</button>
+      <button class="filter-pill" data-i18n="all.filters.low">Low to high ▾</button>
+    </div>
+    <div class="cars-grid" id="carsGrid"></div>
+    <div class="see-all-wrap">
+      <a href="listing.html" class="btn-primary" data-i18n="all.seeAll">See All →</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="container testimonials">
+    <h2 class="section-title" data-i18n="testi.title">What clients say about us</h2>
+    <p class="section-sub">Trusted by travellers, expats, and businesses across Herat.</p>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </section>
+
+  <div id="footer-slot"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/layout.js"></script>
+  <script>
+    renderLayout("home");
+
+    // Render featured (top 3 from current tab)
+    function renderFeatured(tab) {
+      const list = CARS.filter((c) => c.category === tab).slice(0, 3);
+      if (list.length < 3) {
+        const fillers = CARS.filter((c) => c.category !== tab);
+        while (list.length < 3 && fillers.length) list.push(fillers.shift());
+      }
+      const lang = currentLang;
+      const container = document.getElementById("featured-list");
+      container.innerHTML = list.map((c) => `
+        <a href="detail.html?id=${c.id}" class="car-card-mini">
+          <div class="thumb"><img src="${c.img}" alt="${c.name}" /></div>
+          <div class="info">
+            <h4>${lang === "fa" ? c.nameFa : c.name}</h4>
+            <div class="meta">${"★".repeat(Math.floor(c.rating))} <span data-i18n="featured.meta">Four-seater car</span></div>
+          </div>
+          <div class="price">$${c.price}.00 <small>/ day</small></div>
+        </a>
+      `).join("");
+    }
+    renderFeatured("popular");
+
+    document.querySelectorAll(".tab").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        renderFeatured(tab.dataset.tab);
+      });
+    });
+
+    // Render all cars grid
+    function renderAllCars(filter = "") {
+      const lang = currentLang;
+      const grid = document.getElementById("carsGrid");
+      const filtered = CARS.filter((c) => {
+        if (!filter) return true;
+        const q = filter.toLowerCase();
+        return c.name.toLowerCase().includes(q) || c.nameFa.includes(q) || c.type.toLowerCase().includes(q);
+      });
+      grid.innerHTML = filtered.slice(0, 6).map((c) => `
+        <a href="detail.html?id=${c.id}" class="car-card">
+          <div class="img-box"><img src="${c.img}" alt="${c.name}" /></div>
+          <div class="body">
+            <h3>${lang === "fa" ? c.nameFa : c.name}</h3>
+            <div class="sub">${c.type} · ${c.seats} seats · ${c.trans}</div>
+            <div class="row">
+              <div class="price">$${c.price}.00 <small>/ day</small></div>
+              <div class="rating">${"★".repeat(Math.floor(c.rating))} ${c.rating}</div>
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+    renderAllCars();
+    document.getElementById("searchInput")?.addEventListener("input", (e) => renderAllCars(e.target.value));
+
+    // Render testimonials
+    document.getElementById("testimonialsGrid").innerHTML = TESTIMONIALS.map((t) => `
+      <div class="testimonial">
+        <p>${t.text}</p>
+        <div class="author">
+          <div class="avatar">${t.init}</div>
+          <div>
+            <div class="name">${t.name}</div>
+            <div class="handle">${t.handle}</div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    // Re-render when language changes
+    const origApply = applyI18n;
+    window.applyI18n = function () {
+      origApply();
+      const activeTab = document.querySelector(".tab.active")?.dataset.tab || "popular";
+      renderFeatured(activeTab);
+      renderAllCars(document.getElementById("searchInput")?.value || "");
+    };
+  </script>
+</body>
+</html>
